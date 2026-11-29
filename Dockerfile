@@ -81,6 +81,13 @@ COPY scripts/migrate.sh /usr/local/bin/migrate.sh
 COPY scripts/wait-for-migration.sh /usr/local/bin/wait-for-migration.sh
 RUN chmod +x /usr/local/bin/migrate.sh /usr/local/bin/wait-for-migration.sh
 
+# Treat a button/EXT0 wake with command none as a playlist forward (upstream
+# renders the invalid-command error screen). No-op once upstream has the branch;
+# the Ruby check fails the build if the patched interrupter misbehaves.
+RUN --mount=type=bind,source=scripts,target=/tmp/patch \
+  bash /tmp/patch/patch-interrupter.sh /app/app/aspects/screens/interrupter.rb \
+  && ruby /tmp/patch/check-interrupter.rb /app/app/aspects/screens/interrupter.rb
+
 # Ensure Terminus app dirs exist
 RUN mkdir -p /app/public/fonts /app/public/uploads /usr/share/fonts/terminus
 
