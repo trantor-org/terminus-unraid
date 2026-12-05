@@ -49,9 +49,7 @@ host    all             all             ::1/128                 md5
 host    all             all             192.168.0.0/24          md5
 PGHBA
 
-  if [ "${POSTGRES_USER}" != "${POSTGRES_DB}" ]; then
-    su postgres -c "createdb -U \"${POSTGRES_USER}\" \"${POSTGRES_DB}\"" || true
-  fi
+  su postgres -c "/usr/local/bin/create-database.sh \"${POSTGRES_USER}\" \"${POSTGRES_DB}\""
 
   echo "[entrypoint] PostgreSQL initialized."
 else
