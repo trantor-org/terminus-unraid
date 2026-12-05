@@ -33,7 +33,8 @@ if "$ROOT/scripts/patch-interrupter.sh" "$TMP/moved.rb" >/dev/null 2>&1; then st
 check "missing anchor fails" "$status"
 
 # 4. Button/EXT0 wake with command none, nil or "" forwards the playlist.
-docker run --rm -v "$ROOT/scripts:/s:ro" -v "$TMP:/p:ro" --entrypoint ruby \
+# mktemp is 0700 and the image's uid 1000 need not be ours (CI runner is not).
+docker run --rm --user "$(id -u):$(id -g)" -v "$ROOT/scripts:/s:ro" -v "$TMP:/p:ro" --entrypoint ruby \
   ghcr.io/usetrmnl/terminus:latest /s/check-interrupter.rb /p/i.rb
 check "patched interrupter forwards on none (ruby)" "$?"
 
