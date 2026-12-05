@@ -75,6 +75,10 @@ RUN chmod +x /entrypoint.sh
 COPY scripts/set-valkey-password.sh /usr/local/bin/set-valkey-password.sh
 RUN chmod +x /usr/local/bin/set-valkey-password.sh
 
+# Copy database creation helper (called by the entrypoint on first run)
+COPY scripts/create-database.sh /usr/local/bin/create-database.sh
+RUN chmod +x /usr/local/bin/create-database.sh
+
 # Copy migration helpers (called by supervisord: terminus-migrate runs the
 # first, terminus-web/terminus-worker wrap their start command in the second)
 COPY scripts/migrate.sh /usr/local/bin/migrate.sh

@@ -88,10 +88,12 @@ terminus-unraid/
 ├── scripts/
 │   ├── entrypoint.sh      # Init & startup script
 │   ├── set-valkey-password.sh # Writes requirepass into valkey.conf
+│   ├── create-database.sh # Creates the database on first run
 │   ├── migrate.sh         # Runs pending DB migrations (supervisord one-shot)
 │   └── wait-for-migration.sh # Gates web/worker startup on migrate.sh's outcome
 ├── tests/
 │   ├── test_set_valkey_password.sh
+│   ├── test_create_database.sh
 │   ├── test_migrate.sh
 │   └── test_wait_for_migration.sh
 ├── templates/
