@@ -88,6 +88,12 @@ RUN --mount=type=bind,source=scripts,target=/tmp/patch \
   bash /tmp/patch/patch-interrupter.sh /app/app/aspects/screens/interrupter.rb \
   && ruby /tmp/patch/check-interrupter.rb /app/app/aspects/screens/interrupter.rb
 
+# Let a keyless device's log posts through (upstream looks up the blank
+# Access-Token verbatim and answers 404). Same contract as the patch above.
+RUN --mount=type=bind,source=scripts,target=/tmp/patch \
+  bash /tmp/patch/patch-log-create.sh /app/app/actions/api/log/create.rb \
+  && ruby /tmp/patch/check-log-create.rb /app/app/actions/api/log/create.rb
+
 # Ensure Terminus app dirs exist
 RUN mkdir -p /app/public/fonts /app/public/uploads /usr/share/fonts/terminus
 
