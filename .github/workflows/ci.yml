@@ -37,6 +37,9 @@ jobs:
       - name: Interrupter patch tests
         run: bash tests/test_patch_interrupter.sh
 
+      - name: Log create patch tests
+        run: bash tests/test_patch_log_create.sh
+
       - name: Deploy script tests
         run: bash tests/test_deploy.sh
 
