@@ -31,7 +31,7 @@ if "$ROOT/scripts/patch-log-create.sh" "$TMP/moved.rb" >/dev/null 2>&1; then sta
 check "missing anchor fails" "$status"
 
 # 4. A blank token finds the keyless device; other lookups are unchanged.
-docker run --rm -v "$ROOT/scripts:/s:ro" -v "$TMP:/p:ro" --entrypoint ruby \
+docker run --rm --user "$(id -u)" -v "$ROOT/scripts:/s:ro" -v "$TMP:/p:ro" --entrypoint ruby \
   ghcr.io/usetrmnl/terminus:latest /s/check-log-create.rb /p/c.rb
 check "patched log create accepts a blank token (ruby)" "$?"
 
