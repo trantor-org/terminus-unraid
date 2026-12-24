@@ -11,8 +11,8 @@ module Initable
 end
 
 module Deps
-  def self.[](*keys)
-    Module.new { keys.each { |key| attr_accessor key.to_s.split(".").last } }
+  def self.[](*keys, **aliases)
+    Module.new { attr_accessor(*keys.map { |key| key.to_s.split(".").last }, *aliases.keys) }
   end
 end
 
@@ -25,9 +25,13 @@ end
 
 interrupter = Terminus::Aspects::Screens::Interrupter.allocate
 %w[positioner error identify sleep wipe i18n].each { |name| interrupter.public_send(:"#{name}=", Stub.new(name)) }
-Device = Struct.new(:command, :asleep?)
+Device = Struct.new(:id, :command, :asleep?)
+Repository = Struct.new(:device) do
+  def update(_id, **) = device
+  def find(_id) = device
+end
 
-forward = ["positioner", {command: :skip, direction: :forward}]
+forward = ["positioner", {direction: :forward}]
 cases = %w[button EXT0].flat_map do |event|
   [["none", forward], [nil, forward], ["", forward],
    ["identify", ["identify", {}]],
@@ -36,8 +40,10 @@ cases = %w[button EXT0].flat_map do |event|
 end
 
 failures = cases.filter_map do |event, command, want|
+  device = Device.new(1, command, false)
+  interrupter.device_repository = Repository.new(device)
   got = begin
-    interrupter.call Device.new(command, false), event:
+    interrupter.call device, event:
   rescue StandardError => error
     error
   end
