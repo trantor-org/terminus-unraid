@@ -1,0 +1,10 @@
+# CodeRabbit review tuning for the terminus-unraid repository.
+#
+# The App reads the configuration of the repository a PR targets. Keep its
+# automatic PR review disabled here, matching the workspace policy (ADR-239).
+language: en-US
+
+reviews:
+  review_status: false
+  auto_review:
+    enabled: false
